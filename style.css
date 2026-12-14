@@ -259,3 +259,29 @@ footer .signature { color: var(--or); font-size: 40px; }
 }
 .bouton-or:focus-visible { outline: 3px solid var(--or); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .coeur path { stroke-dashoffset: 0; } }
+
+/* ---------- Animations (animations.js) ---------- */
+.anime .ecrit { clip-path: inset(-30% 100% -30% -10%); }
+.anime .ecrit.vu { animation: ecrire 2.2s cubic-bezier(.5, 0, .3, 1) forwards; }
+@keyframes ecrire { to { clip-path: inset(-30% -10% -30% -10%); } }
+
+.anime .monte {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity .9s ease, transform .9s ease;
+  transition-delay: var(--d, 0s);
+}
+.anime .monte.vu { opacity: 1; transform: none; }
+.anime .hero .monte { transition-delay: calc(var(--d, 0s) + 1s); }
+
+.anime .hero::before, .anime .hero::after { opacity: 0; }
+.anime .hero.vu::before { animation: fleurHaut 1.8s ease-out forwards; }
+.anime .hero.vu::after { animation: fleurBas 1.8s ease-out .3s forwards; }
+@keyframes fleurHaut {
+  from { opacity: 0; transform: translate(-30px, -30px) scale(.85) rotate(-8deg); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes fleurBas {
+  from { opacity: 0; transform: translate(30px, 30px) scale(.85) rotate(172deg); }
+  to { opacity: 1; transform: rotate(180deg); }
+}
