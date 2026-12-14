@@ -116,7 +116,7 @@
 
     // ----- Compte à rebours -----
     // ✏️ Date et heure du mariage (année-mois-jourTheure:minute)
-    const mariage = new Date("2027-01-27T15:00:00");
+    const mariage = new Date("2027-01-23T15:00:00");
     const maj = () => {
       const reste = Math.max(0, mariage - new Date());
       document.getElementById("j").textContent = Math.floor(reste / 86400000);
