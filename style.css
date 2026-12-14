@@ -285,3 +285,37 @@ footer .signature { color: var(--or); font-size: 40px; }
   from { opacity: 0; transform: translate(30px, 30px) scale(.85) rotate(172deg); }
   to { opacity: 1; transform: rotate(180deg); }
 }
+
+/* ---------- Page de fin (fin.js) ---------- */
+footer.fin {
+  position: relative;
+  overflow: hidden;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 120px 20px 170px;
+  background: radial-gradient(120% 70% at 50% 30%, #17634d, var(--vert) 60%, #0a3a2d);
+}
+footer.fin::before, footer.fin::after {
+  content: "";
+  position: absolute;
+  width: min(46vw, 210px);
+  aspect-ratio: 622 / 720;
+  background: url(bouquet.webp) no-repeat center / contain;
+  pointer-events: none;
+}
+footer.fin::before { top: -30px; right: -40px; transform: scaleX(-1); }
+footer.fin::after { bottom: -30px; left: -40px; transform: rotate(180deg) scaleX(-1); }
+.fin .monogramme {
+  font: 400 clamp(72px, 22vw, 120px)/1 "Great Vibes", cursive;
+  color: var(--or);
+  font-style: normal;
+}
+.fin .ornement { width: min(70vw, 260px); color: var(--or); }
+.fin .fin-date { font-style: normal; font-size: 22px; letter-spacing: .12em; color: #f3ecd4; }
+.fin .couple { width: min(80vw, 320px); height: auto; filter: drop-shadow(0 4px 10px rgb(0 0 0 / .35)); margin: 8px 0; }
+.fin .fin-message { font-size: 22px; color: #f3ecd4; }
+.fin .signature { font-size: clamp(36px, 11vw, 52px); color: var(--or); }
