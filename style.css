@@ -8,10 +8,10 @@
   --or: #c9a24d;          /* doré */
   --texte: #173f33;       /* texte */
 }
-
+ 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-
+ 
 body {
   margin: 0;
   background: var(--vert-clair);
@@ -21,7 +21,7 @@ body {
   overflow-x: clip;
 }
 body:not(.lue) { overflow: hidden; height: 100vh; }
-
+ 
 /* ---------- Enveloppe ---------- */
 .enveloppe {
   position: fixed;
@@ -72,16 +72,16 @@ body:not(.lue) { overflow: hidden; height: 100vh; }
 .cachet i { font-style: normal; font-size: 26px; margin: 0 2px; }
 .cachet:focus-visible { outline: 3px solid #fff; outline-offset: 6px; }
 .aide { position: absolute; bottom: 12%; z-index: 2; margin: 0; font-size: 17px; opacity: .85; }
-
+ 
 @keyframes pulse { 50% { transform: scale(1.06); } }
-
+ 
 .ouverte .rabat { transform: rotateX(180deg); }
 .ouverte .cachet { animation: none; transform: scale(0); transition: transform .4s; }
 .ouverte { transform: translateY(100%); opacity: 0; transition-delay: .5s; }
-
+ 
 /* ---------- Cartes ---------- */
 main { padding: 16px 14px 0; max-width: 560px; margin: 0 auto; }
-
+ 
 .carte {
   position: relative;
   overflow: hidden;
@@ -94,12 +94,12 @@ main { padding: 16px 14px 0; max-width: 560px; margin: 0 auto; }
   margin-bottom: 16px;
   box-shadow: 0 8px 24px rgb(15 77 60 / .14);
 }
-
+ 
 .hero { min-height: 88vh; display: flex; flex-direction: column; justify-content: center; }
 .feuille { position: absolute; width: 130px; pointer-events: none; }
 .feuille.haut { top: -10px; left: -14px; transform: rotate(180deg) scaleX(-1); }
 .feuille.bas { bottom: -10px; right: -14px; }
-
+ 
 .petit { font-size: 15px; letter-spacing: .2em; text-transform: uppercase; margin: 0; color: var(--or); }
 h1, h2, .signature {
   font-family: "Great Vibes", cursive;
@@ -118,7 +118,7 @@ h3 { font-size: 15px; letter-spacing: .2em; text-transform: uppercase; color: va
 .filet { color: var(--or); margin: 18px auto; display: flex; align-items: center; gap: 10px; max-width: 220px; }
 .filet::before, .filet::after { content: ""; flex: 1; height: 1px; background: var(--or); }
 .carte p { margin: 0; }
-
+ 
 /* ---------- Compte à rebours ---------- */
 .countdown {
   display: grid;
@@ -129,7 +129,7 @@ h3 { font-size: 15px; letter-spacing: .2em; text-transform: uppercase; color: va
 .countdown div { background: var(--vert); color: #f3ecd4; border-radius: 6px; padding: 14px 4px; }
 .countdown b { display: block; font-size: 32px; line-height: 1; font-weight: 600; }
 .countdown span { font-size: 14px; }
-
+ 
 /* ---------- Programme ---------- */
 .programme { list-style: none; padding: 0; margin: 0 auto; max-width: 320px; }
 .programme li { position: relative; padding: 0 0 22px; display: grid; }
@@ -139,7 +139,7 @@ h3 { font-size: 15px; letter-spacing: .2em; text-transform: uppercase; color: va
 .programme time { font-size: 22px; font-weight: 600; color: var(--or); }
 .programme strong { font-size: 15px; letter-spacing: .15em; text-transform: uppercase; color: var(--vert); }
 .programme span { font-style: italic; }
-
+ 
 /* ---------- Boutons ---------- */
 .bouton {
   display: inline-block;
@@ -155,15 +155,15 @@ h3 { font-size: 15px; letter-spacing: .2em; text-transform: uppercase; color: va
 }
 .bouton.clair { background: none; color: var(--vert); border: 1.5px solid var(--vert); }
 .bouton:focus-visible { outline: 3px solid var(--or); outline-offset: 3px; }
-
+ 
 footer { background: var(--vert); color: #f3ecd4; margin: 8px -14px 0; padding: 36px 20px; }
 footer p { margin: 0; font-style: italic; }
 footer .signature { color: var(--or); font-size: 40px; }
-
+ 
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
 }
-
+ 
 /* ---------- Bouquets de fleurs (image bouquet.webp) ---------- */
 .feuille { display: none; }          /* anciennes feuilles masquées */
 .hero > * { position: relative; z-index: 1; }
@@ -179,7 +179,7 @@ footer .signature { color: var(--or); font-size: 40px; }
 .hero::before { top: -28px; left: -34px; }
 .hero::after { bottom: -28px; right: -34px; transform: rotate(180deg); }
 .hero { padding-block: 190px; }
-
+ 
 /* ---------- Bouton musique ---------- */
 .musique {
   position: fixed;
@@ -198,7 +198,7 @@ footer .signature { color: var(--or); font-size: 40px; }
 }
 .musique.coupe { background: var(--blanc); color: var(--vert); }
 .musique:focus-visible { outline: 3px solid var(--or); outline-offset: 3px; }
-
+ 
 /* ---------- Calendrier ---------- */
 .calendrier {
   background: var(--vert);
@@ -239,10 +239,16 @@ footer .signature { color: var(--or); font-size: 40px; }
   stroke-dashoffset: 1;
   filter: drop-shadow(0 0 3px rgb(201 162 77 / .6));
 }
-.visible .coeur path { animation: dessin 2.2s ease-in-out .3s forwards, battement 1.6s ease-in-out 2.6s infinite; }
+.visible .coeur path { animation: dessin 2.2s ease-in-out .3s forwards; }
+.visible .coeur { animation: battement 1.3s ease-in-out 2.5s infinite; }
 @keyframes dessin { to { stroke-dashoffset: 0; } }
-@keyframes battement { 50% { stroke-width: 4.2; } }
-
+@keyframes battement {
+  0%, 40%, 100% { transform: translate(-50%, -52%) scale(1); }
+  12% { transform: translate(-50%, -52%) scale(1.22); }
+  24% { transform: translate(-50%, -52%) scale(1.04); }
+  32% { transform: translate(-50%, -52%) scale(1.16); }
+}
+ 
 .cal-boutons { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 28px; }
 .bouton-or {
   display: inline-block;
@@ -259,12 +265,12 @@ footer .signature { color: var(--or); font-size: 40px; }
 }
 .bouton-or:focus-visible { outline: 3px solid var(--or); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .coeur path { stroke-dashoffset: 0; } }
-
+ 
 /* ---------- Animations (animations.js) ---------- */
 .anime .ecrit { clip-path: inset(-30% 100% -30% -10%); }
 .anime .ecrit.vu { animation: ecrire 2.2s cubic-bezier(.5, 0, .3, 1) forwards; }
 @keyframes ecrire { to { clip-path: inset(-30% -10% -30% -10%); } }
-
+ 
 .anime .monte {
   opacity: 0;
   transform: translateY(18px);
@@ -273,7 +279,7 @@ footer .signature { color: var(--or); font-size: 40px; }
 }
 .anime .monte.vu { opacity: 1; transform: none; }
 .anime .hero .monte { transition-delay: calc(var(--d, 0s) + 1s); }
-
+ 
 .anime .hero::before, .anime .hero::after { opacity: 0; }
 .anime .hero.vu::before { animation: fleurHaut 1.8s ease-out forwards; }
 .anime .hero.vu::after { animation: fleurBas 1.8s ease-out .3s forwards; }
@@ -285,7 +291,7 @@ footer .signature { color: var(--or); font-size: 40px; }
   from { opacity: 0; transform: translate(30px, 30px) scale(.85) rotate(172deg); }
   to { opacity: 1; transform: rotate(180deg); }
 }
-
+ 
 /* ---------- Page de fin (fin.js) ---------- */
 footer.fin {
   position: relative;
@@ -319,3 +325,4 @@ footer.fin::after { bottom: -30px; left: -40px; transform: rotate(180deg) scaleX
 .fin .couple { width: min(80vw, 320px); height: auto; filter: drop-shadow(0 4px 10px rgb(0 0 0 / .35)); margin: 8px 0; }
 .fin .fin-message { font-size: 22px; color: #f3ecd4; }
 .fin .signature { font-size: clamp(36px, 11vw, 52px); color: var(--or); }
+ 
