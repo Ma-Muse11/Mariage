@@ -198,3 +198,64 @@ footer .signature { color: var(--or); font-size: 40px; }
 }
 .musique.coupe { background: var(--blanc); color: var(--vert); }
 .musique:focus-visible { outline: 3px solid var(--or); outline-offset: 3px; }
+
+/* ---------- Calendrier ---------- */
+.calendrier {
+  background: var(--vert);
+  color: #f3ecd4;
+  margin: 0 -14px 16px;
+  padding: 44px 14px 40px;
+}
+.calendrier h2 { color: var(--or); }
+.cal-grille {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  row-gap: 10px;
+  max-width: 460px;
+  margin: 0 auto;
+}
+.cal-titre {
+  align-self: center;
+  font-size: 24px;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  white-space: nowrap;
+}
+.cal-j { position: relative; padding: 8px 0; font-size: 21px; }
+.jourj span { position: relative; z-index: 1; color: #fff; font-weight: 600; }
+.coeur {
+  position: absolute;
+  left: 50%; top: 50%;
+  width: 64px; height: 64px;
+  transform: translate(-50%, -52%);
+  overflow: visible;
+}
+.coeur path {
+  fill: none;
+  stroke: var(--or);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  filter: drop-shadow(0 0 3px rgb(201 162 77 / .6));
+}
+.visible .coeur path { animation: dessin 2.2s ease-in-out .3s forwards, battement 1.6s ease-in-out 2.6s infinite; }
+@keyframes dessin { to { stroke-dashoffset: 0; } }
+@keyframes battement { 50% { stroke-width: 4.2; } }
+
+.cal-boutons { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 28px; }
+.bouton-or {
+  display: inline-block;
+  min-height: 44px;
+  padding: 12px 22px;
+  border-radius: 6px;
+  background: #fdfdfb;
+  color: var(--vert);
+  text-decoration: none;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  font-size: 14px;
+}
+.bouton-or:focus-visible { outline: 3px solid var(--or); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .coeur path { stroke-dashoffset: 0; } }
