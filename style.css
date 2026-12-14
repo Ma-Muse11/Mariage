@@ -179,3 +179,22 @@ footer .signature { color: var(--or); font-size: 40px; }
 .hero::before { top: -28px; left: -34px; }
 .hero::after { bottom: -28px; right: -34px; transform: rotate(180deg); }
 .hero { padding-block: 190px; }
+
+/* ---------- Bouton musique ---------- */
+.musique {
+  position: fixed;
+  right: 14px;
+  bottom: 14px;
+  z-index: 20;
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 1.5px solid var(--or);
+  border-radius: 999px;
+  background: var(--vert);
+  color: #f3ecd4;
+  font: 600 16px "Cormorant Garamond", serif;
+  box-shadow: 0 4px 12px rgb(0 0 0 / .25);
+  cursor: pointer;
+}
+.musique.coupe { background: var(--blanc); color: var(--vert); }
+.musique:focus-visible { outline: 3px solid var(--or); outline-offset: 3px; }
