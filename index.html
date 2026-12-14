@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Invitation de mariage</title>
+  <meta name="claude:search" content="Une invitation de mariage électronique faite pour le téléphone, au nom de Clément et Nadège. Elle s'ouvre sur une enveloppe vert sauge fermée par un cachet de cire doré ; en touchant le cachet, on découvre la date, le programme, le lieu, la tenue, un compte à rebours et un bouton de réponse. Style élégant vert sauge, blanc et or avec des feuilles d'eucalyptus.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Dessin de feuille réutilisé partout (ne pas modifier) -->
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <g id="branche">
+        <path d="M10 190 C 50 140, 80 90, 150 10" fill="none" stroke="#7f9a72" stroke-width="2"/>
+        <g fill="#9bb38d">
+          <ellipse cx="38" cy="150" rx="16" ry="9" transform="rotate(-20 38 150)"/>
+          <ellipse cx="62" cy="138" rx="16" ry="9" transform="rotate(-70 62 138)"/>
+          <ellipse cx="66" cy="108" rx="16" ry="9" transform="rotate(-10 66 108)"/>
+          <ellipse cx="92" cy="96" rx="16" ry="9" transform="rotate(-80 92 96)"/>
+          <ellipse cx="98" cy="66" rx="15" ry="8" transform="rotate(0 98 66)"/>
+          <ellipse cx="122" cy="54" rx="14" ry="8" transform="rotate(-80 122 54)"/>
+          <ellipse cx="132" cy="28" rx="12" ry="7" transform="rotate(10 132 28)"/>
+        </g>
+        <g fill="none" stroke="#c9a24d" stroke-width="1.2">
+          <ellipse cx="50" cy="168" rx="14" ry="7" transform="rotate(30 50 168)"/>
+          <ellipse cx="112" cy="84" rx="12" ry="6" transform="rotate(20 112 84)"/>
+        </g>
+      </g>
+    </defs>
+  </svg>
+
+  <!-- ========== 1. L'ENVELOPPE (écran d'ouverture) ========== -->
+  <div id="enveloppe" class="enveloppe">
+    <p class="pour">Une invitation pour vous</p>
+    <div class="rabat"></div>
+    <button id="cachet" class="cachet" aria-label="Ouvrir l'invitation">
+      <span>C<i>&amp;</i>N</span>
+    </button>
+    <p class="aide">Touchez le cachet pour ouvrir</p>
+  </div>
+
+  <!-- ========== 2. L'INVITATION ========== -->
+  <main>
+    <header class="carte hero">
+      <svg class="feuille haut" viewBox="0 0 160 200"><use href="#branche"/></svg>
+      <svg class="feuille bas" viewBox="0 0 160 200"><use href="#branche"/></svg>
+      <p class="petit">Le mariage de</p>
+      <!-- ✏️ Les prénoms -->
+      <h1>Clément <span>&amp;</span> Nadège</h1>
+      <p class="intro">ont la joie de vous inviter à célébrer leur union</p>
+      <div class="filet">✦</div>
+      <!-- ✏️ La date affichée -->
+      <p class="date">Mercredi 27 janvier 2027</p>
+      <p class="sous">à quinze heures</p>
+    </header>
+
+    <!-- Compte à rebours -->
+    <section class="countdown" aria-label="Compte à rebours">
+      <div><b id="j">0</b><span>jours</span></div>
+      <div><b id="h">0</b><span>heures</span></div>
+      <div><b id="m">0</b><span>minutes</span></div>
+      <div><b id="s">0</b><span>secondes</span></div>
+    </section>
+
+    <!-- Programme -->
+    <section class="carte">
+      <h2>Programme</h2>
+      <ol class="programme">
+        <!-- ✏️ Horaires et étapes -->
+        <li><time>15h00</time><strong>Cérémonie</strong><span>Mairie de la ville</span></li>
+        <li><time>17h00</time><strong>Vin d'honneur & photos</strong><span>Jardins du domaine</span></li>
+        <li><time>20h00</time><strong>Dîner</strong><span>Salle de réception</span></li>
+        <li><time>23h00</time><strong>Soirée dansante</strong><span>Jusqu'au bout de la nuit</span></li>
+      </ol>
+    </section>
+
+    <!-- Détails -->
+    <section class="carte">
+      <h2>Détails</h2>
+      <h3>Lieu</h3>
+      <!-- ✏️ Nom et adresse du lieu -->
+      <p>Domaine des Oliviers<br>12 chemin des Vignes, Ville</p>
+      <!-- ✏️ Lien Google Maps du lieu -->
+      <a class="bouton clair" href="https://maps.google.com/">Voir sur la carte</a>
+      <div class="filet">✦</div>
+      <h3>Tenue</h3>
+      <p>Chic et élégante, touches de vert bienvenues</p>
+      <div class="filet">✦</div>
+      <h3>Réponse</h3>
+      <!-- ✏️ Date limite et téléphone -->
+      <p>Merci de répondre avant le 10 janvier 2027<br>ou par téléphone au 06 00 00 00 00</p>
+      <!-- ✏️ Lien de votre Google Form -->
+      <a class="bouton" href="https://forms.google.com/">Je réponds à l'invitation</a>
+    </section>
+
+    <footer>
+      <p>Avec tout notre amour</p>
+      <p class="signature">Clément &amp; Nadège</p>
+    </footer>
+  </main>
+
+  <script>
+  {
+    // ----- Ouverture de l'enveloppe -----
+    const env = document.getElementById("enveloppe");
+    document.getElementById("cachet").addEventListener("click", () => {
+      env.classList.add("ouverte");
+      document.body.classList.add("lue");
+      setTimeout(() => env.remove(), 1200);
+    });
+
+    // ----- Compte à rebours -----
+    // ✏️ Date et heure du mariage (année-mois-jourTheure:minute)
+    const mariage = new Date("2027-01-27T15:00:00");
+    const maj = () => {
+      const reste = Math.max(0, mariage - new Date());
+      document.getElementById("j").textContent = Math.floor(reste / 86400000);
+      document.getElementById("h").textContent = Math.floor(reste / 3600000) % 24;
+      document.getElementById("m").textContent = Math.floor(reste / 60000) % 60;
+      document.getElementById("s").textContent = Math.floor(reste / 1000) % 60;
+    };
+    maj();
+    setInterval(maj, 1000);
+  }
+  </script>
+</body>
+</html>
