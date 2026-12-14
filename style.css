@@ -27,7 +27,7 @@ body:not(.lue) { overflow: hidden; height: 100vh; }
   position: fixed;
   inset: 0;
   z-index: 10;
-  background: radial-gradient(120% 80% at 30% 20%, #1b6a53, #0f4d3c 55%, #0a3a2d);
+  background: url(motif.svg) 0 0 / 220px, radial-gradient(120% 80% at 30% 20%, #1b6a53, #0f4d3c 55%, #0a3a2d);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -39,9 +39,9 @@ body:not(.lue) { overflow: hidden; height: 100vh; }
   position: absolute;
   inset: 0 0 auto 0;
   height: 52%;
-  background: linear-gradient(160deg, #1a6650, #0f4d3c 60%, #0b3d30);
+  background: url(motif.svg) 40px 30px / 220px, linear-gradient(160deg, #1a6650, #11523f 60%, #0d4334);
   clip-path: polygon(0 0, 100% 0, 100% 40%, 50% 100%, 0 40%);
-  filter: drop-shadow(0 4px 6px rgb(0 0 0 / .25));
+  filter: drop-shadow(0 10px 14px rgb(0 0 0 / .45));
   transform-origin: top;
   transition: transform .7s ease-in;
 }
@@ -49,8 +49,8 @@ body:not(.lue) { overflow: hidden; height: 100vh; }
   position: absolute;
   top: 14%;
   z-index: 2;
-  font-style: italic;
-  font-size: 22px;
+  font: 40px/1.1 "Great Vibes", cursive;
+  color: var(--or);
   margin: 0;
 }
 .cachet {
@@ -71,7 +71,7 @@ body:not(.lue) { overflow: hidden; height: 100vh; }
 }
 .cachet i { font-style: normal; font-size: 26px; margin: 0 2px; }
 .cachet:focus-visible { outline: 3px solid #fff; outline-offset: 6px; }
-.aide { position: absolute; bottom: 12%; margin: 0; font-size: 17px; opacity: .85; }
+.aide { position: absolute; bottom: 12%; z-index: 2; margin: 0; font-size: 17px; opacity: .85; }
 
 @keyframes pulse { 50% { transform: scale(1.06); } }
 
@@ -163,3 +163,19 @@ footer .signature { color: var(--or); font-size: 40px; }
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
 }
+
+/* ---------- Bouquets de fleurs (image bouquet.webp) ---------- */
+.feuille { display: none; }          /* anciennes feuilles masquées */
+.hero > * { position: relative; z-index: 1; }
+.hero::before, .hero::after {
+  content: "";
+  position: absolute;
+  width: min(58vw, 250px);
+  aspect-ratio: 622 / 720;
+  background: url(bouquet.webp) no-repeat center / contain;
+  filter: drop-shadow(0 3px 6px rgb(15 77 60 / .18));
+  pointer-events: none;
+}
+.hero::before { top: -28px; left: -34px; }
+.hero::after { bottom: -28px; right: -34px; transform: rotate(180deg); }
+.hero { padding-block: 190px; }
