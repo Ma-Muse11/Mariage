@@ -2,11 +2,11 @@
    Couleurs : changez-les ici pour tout le site
    ========================================== */
 :root {
-  --vert: #0f4d3c;        /* vert sauge foncé (enveloppe, titres) */
-  --vert-clair: #0f4d3c;;  /* fond vert très pâle */
+  --vert: #0f4d3c;        /* vert émeraude (enveloppe, titres) */
+  --vert-clair: #f3f5f2;  /* fond blanc légèrement vert */
   --blanc: #fdfdfb;       /* fond des cartes */
   --or: #c9a24d;          /* doré */
-  --texte: #3c4f36;       /* texte */
+  --texte: #173f33;       /* texte */
 }
 
 * { box-sizing: border-box; }
@@ -27,7 +27,7 @@ body:not(.lue) { overflow: hidden; height: 100vh; }
   position: fixed;
   inset: 0;
   z-index: 10;
-  background: var(--vert);
+  background: radial-gradient(120% 80% at 30% 20%, #1b6a53, #0f4d3c 55%, #0a3a2d);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -39,7 +39,7 @@ body:not(.lue) { overflow: hidden; height: 100vh; }
   position: absolute;
   inset: 0 0 auto 0;
   height: 52%;
-  background: #5b7a52;
+  background: linear-gradient(160deg, #1a6650, #0f4d3c 60%, #0b3d30);
   clip-path: polygon(0 0, 100% 0, 100% 40%, 50% 100%, 0 40%);
   filter: drop-shadow(0 4px 6px rgb(0 0 0 / .25));
   transform-origin: top;
@@ -92,7 +92,7 @@ main { padding: 16px 14px 0; max-width: 560px; margin: 0 auto; }
   border-radius: 6px;
   padding: 40px 24px;
   margin-bottom: 16px;
-  box-shadow: 0 8px 24px rgb(79 107 71 / .12);
+  box-shadow: 0 8px 24px rgb(15 77 60 / .14);
 }
 
 .hero { min-height: 88vh; display: flex; flex-direction: column; justify-content: center; }
