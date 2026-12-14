@@ -12,7 +12,6 @@
     diner: trait('<circle cx="24" cy="26" r="11"/><circle cx="24" cy="26" r="7"/><path d="M7 8v8a3 3 0 0 0 3 3v19M10 8v8M13 8v8a3 3 0 0 1-3 3"/><path d="M41 8c-3 2-4 6-4 11h4v19"/>'),
     musique: trait('<path d="M18 36V10l20-4v26"/><circle cx="13" cy="36" r="5"/><circle cx="33" cy="32" r="5"/><path d="M18 16l20-4"/>'),
     lieu: trait('<path d="M24 43s13-13 13-23a13 13 0 0 0-26 0c0 10 13 23 13 23z"/><circle cx="24" cy="20" r="5"/>'),
-    tenue: trait('<path d="M18 6l6 6 6-6"/><path d="M18 6l-3 10 5 2-7 24h22l-7-24 5-2-3-10"/><path d="M20 18h8"/>'),
     reponse: trait('<rect x="6" y="12" width="36" height="26" rx="2"/><path d="M6 14l18 13 18-13"/>'),
     horloge: trait('<circle cx="24" cy="24" r="17"/><path d="M24 14v10l7 5"/>')
   };
@@ -25,9 +24,7 @@
     if (/vin|cocktail|apéritif|aperitif|champagne/.test(t)) return "coupes";
     if (/photo/.test(t)) return "photo";
     if (/dîner|diner|repas|réception|reception|banquet|déjeuner/.test(t)) return "diner";
-    if (/soirée|soiree|danse|dansante|fête|fete|musique/.test(t)) return "musique";
     if (/lieu|adresse|salle|domaine/.test(t)) return "lieu";
-    if (/tenue|dress/.test(t)) return "tenue";
     if (/réponse|reponse|rsvp/.test(t)) return "reponse";
     return "horloge";
   };
