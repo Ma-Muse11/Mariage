@@ -6,7 +6,7 @@
 
     const marquer = (sel, cls) => document.querySelectorAll(sel).forEach(el => el.classList.add(cls));
     marquer("h1, h2, .signature", "ecrit");
-    marquer(".hero .petit, .hero .intro, .hero .filet, .hero .date, .hero .sous, .countdown div, .carte h3, .carte > p, .carte .filet, .programme li, .bouton, .cal-titre, .cal-j, .cal-boutons, footer > p:first-child", "monte");
+    marquer(".hero .medaillon, .hero .filet-riche, .hero .petit, .hero .intro, .hero .filet, .hero .date, .hero .sous, .countdown div, .carte h3, .carte > p, .carte .filet, .programme li, .bouton, .cal-titre, .cal-j, .cal-boutons, footer > p:first-child", "monte");
 
     // Petit décalage entre les éléments voisins (effet « l'un après l'autre »)
     document.querySelectorAll(".monte").forEach(el => {
