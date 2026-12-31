@@ -591,3 +591,35 @@ html { scroll-padding-top: 64px; }
 .duo-date span { letter-spacing: .2em; text-transform: uppercase; line-height: 1.6; text-align: left; font-size: 15px; }
 .duo-date span:first-child { text-align: right; }
 .duo-carte .intro { margin-top: 16px; font-size: 18px; }
+
+/* ---------- Page des familles (familles.js) : crème, deux colonnes, anneaux ---------- */
+.carte.familles { padding: 28px 16px 34px; }
+.familles h2 { margin: 2px 0 18px; }
+.fam-anneaux { display: block; width: 110px; margin: 0 auto; overflow: visible; }
+.fam-anneaux circle, .fam-anneaux path.a1 { fill: none; stroke: url(#famOr); stroke-width: 3.2; stroke-linecap: round; }
+.fam-anneaux .diam { fill: #fdfbf5; stroke: #c9a24d; stroke-width: 1.2; stroke-linejoin: round; }
+/* les anneaux se dessinent puis se rejoignent */
+.fam-anneaux circle { stroke-dasharray: 151; stroke-dashoffset: 151; animation: fam-trace 1.6s ease forwards .3s; }
+.fam-anneaux .a2 { animation-delay: .9s; }
+.fam-anneaux path.a1 { opacity: 0; animation: fam-app .4s ease forwards 2.2s; }
+.fam-anneaux .diam { opacity: 0; animation: fam-app .6s ease forwards 2.4s; }
+@keyframes fam-trace { to { stroke-dashoffset: 0; } }
+@keyframes fam-app { to { opacity: 1; } }
+.fam-duo { display: grid; grid-template-columns: 1fr 1fr; }
+.fam-cote { padding: 0 8px; min-width: 0; }
+.fam-cote + .fam-cote { border-left: 1px solid rgb(201 162 77 / .7); }
+.familles h3 { color: var(--or); letter-spacing: .22em; font-size: 12px; text-transform: uppercase; margin: 0 0 12px; }
+.fam-nom { font-size: 18px; font-weight: 600; font-style: italic; color: var(--vert); margin: 0 0 8px !important; white-space: nowrap; }
+.fam-allies { list-style: none; padding: 0; margin: 0; font-style: italic; font-size: 15px; line-height: 1.55; }
+.fam-allies li { padding: 3px 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.familles .a-remplir { color: #a3aba6; font-style: italic; white-space: nowrap; }
+.fam-formule { font-style: italic; font-size: 19px; max-width: 18em; margin: 24px auto 0 !important; }
+.fam-prenoms { font: 46px/1.1 "Great Vibes", cursive; color: var(--vert); margin: 12px 0 0 !important; }
+.fam-prenoms span { color: var(--or); font-size: .65em; }
+@media (prefers-reduced-motion: reduce) { .fam-anneaux * { animation: none !important; stroke-dashoffset: 0 !important; opacity: 1 !important; } }
+/* Familles : motif léger en fond et étiquettes émeraude */
+.carte.familles { background: #fdfbf5 url(motif.svg) 0 0 / 160px; position: relative; }
+.carte.familles::before { content: ""; position: absolute; inset: 0; background: rgb(253 251 245 / .88); pointer-events: none; }
+.carte.familles > * { position: relative; }
+.fam-cote h3 { display: block; background: var(--vert); color: #f3dd98; border-radius: 20px; padding: 6px 0; }
+.fam-nom { color: var(--or); }
