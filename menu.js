@@ -2,14 +2,15 @@
 // et la rubrique en cours s'allume en doré.
 {
   // ✏️ Rubriques du menu : [texte affiché, élément de la page]
-  const rubriques = [
-    ["Accueil", ".hero"],
-    ["Compte à rebours", ".countdown"],
-    ["La date", ".calendrier"],
-    ["Programme", ".programme"],
-    ["Détails", ".carte h3"],
-    ["Mot de fin", "footer"]
-  ];
+ const rubriques = [
+  ["Accueil", ".hero"],
+  ["Les familles", ".familles"],
+  ["Compte à rebours", ".countdown"],
+  ["La date", ".calendrier"],
+  ["Programme", ".programme"],
+  ["Détails", ".carte:not(.familles) h3"],
+  ["Mot de fin", "footer"]
+];
   const monogramme = "C&N";
 
   // on garde seulement les rubriques présentes sur la page
