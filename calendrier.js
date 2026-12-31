@@ -5,7 +5,7 @@
   const annee = 2027, mois = 0;            // mois : 0 = janvier, 1 = février…
   const jour = 23, heure = 15;             // le jour J et l'heure de début
   const titre = "Mariage de Clément & Nadège";
-  const lieu = "Domaine des Oliviers";     // ✏️ le lieu
+  const lieu = "Salle Créativité du SIAO, Ouagadougou";     // ✏️ le lieu
 
   const noms = ["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
   const nbJours = new Date(annee, mois + 1, 0).getDate();
