@@ -39,11 +39,11 @@
   const formule = "ont le plaisir de vous inviter à l'union de leurs enfants";
   const prenoms = "Clément <span>&amp;</span> Nadège";
 
-  const echappe = t => t.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const echappe = t => String(t ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const marque = t => t.includes("……") ? `<span class="a-remplir">${echappe(t)}</span>` : echappe(t);
   // deux colonnes : la mariée à gauche, le marié à droite
   const bloc = c => `<div class="fam-cote">
-      <h3>${echappe(c.titre)}</h3>
+      ${c.titre ? `<h3>${echappe(c.titre)}</h3>` : ""}
       <p class="fam-nom">${marque(c.famille)}</p>
       <ul class="fam-allies">${c.allies.map(f => `<li>${marque(f)}</li>`).join("")}</ul>
     </div>`;
