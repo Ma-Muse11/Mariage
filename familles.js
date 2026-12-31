@@ -5,24 +5,24 @@
   // Ajoutez ou supprimez des lignes « "Famille …", » selon le nombre de familles alliées.
   // Laissez une liste vide [] s'il n'y a pas de famille alliée.
   const cote1 = {
-    titre: "La mariée",
-    famille: "Famille ……………",
+   // titre: "La mariée",
+    famille: "Les grandes famille KADEOUA, KADEBA, TAMINI, TIAHO ET WAKA",
     allies: [
-      "Famille ……………",
-      "Famille ……………",
-      "Famille ……………",
-      "Famille ……………",
-      "Famille ……………",
-      "Famille ……………",
-      "Famille ……………",
-      "Famille ……………",
-      "Famille ……………",
-      "Famille ……………"
+      "Famille KOUSSOUBE",
+      "Famille OUOBA",
+      "Famille TAMINY",
+      "Famille COULIBALY",
+      "Famille LAMIZANA",
+      "Famille DOMBOUE",
+      "Famille OUEDRAOGO",
+      "Famille AGALOUE",
+      "Famille YAMEOGO",
+      "Famille LOMPO"
     ]
   };
   const cote2 = {
-    titre: "Le marié",
-    famille: "Famille ……………",
+    //titre: "Le marié",
+    famille: "Les grandes famille ……………",
     allies: [
       "Famille ……………",
       "Famille ……………",
@@ -37,7 +37,7 @@
     ]
   };
   const formule = "ont le plaisir de vous inviter à l'union de leurs enfants";
-  const prenoms = "Nadège <span>&amp;</span> Clément";
+  const prenoms = "Clément <span>&amp;</span> Nadège";
 
   const echappe = t => t.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const marque = t => t.includes("……") ? `<span class="a-remplir">${echappe(t)}</span>` : echappe(t);
