@@ -36,6 +36,8 @@
       "Famille ……………"
     ]
   };
+  // ✏️ Phrase écrite avant la liste des familles alliées (mettez "" pour l'enlever)
+  const avantListe = "et les familles alliées et amies";
   const formule = "ont le plaisir de vous inviter à l'union de leurs enfants";
   const prenoms = "Clément <span>&amp;</span> Nadège";
 
@@ -45,6 +47,7 @@
   const bloc = c => `<div class="fam-cote">
       ${c.titre ? `<h3>${echappe(c.titre)}</h3>` : ""}
       <p class="fam-nom">${marque(c.famille)}</p>
+      ${avantListe && c.allies.length ? `<p class="fam-avant">${echappe(avantListe)}</p>` : ""}
       <ul class="fam-allies">${c.allies.map(f => `<li>${marque(f)}</li>`).join("")}</ul>
     </div>`;
 
